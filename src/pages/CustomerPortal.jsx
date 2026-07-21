@@ -353,11 +353,29 @@ function BookingScreen({ user, onBook }) {
   const [scheduledTime, setScheduledTime] = useState('');
   const [notes, setNotes] = useState('');
   const [payMethod, setPayMethod] = useState('cash');
+  const [gpsJustSet, setGpsJustSet] = useState(false);
+  const dropoffRef = useRef(null);
+
+  // Auto-request GPS on mount if no pickup selected yet
+  useEffect(() => {
+    if (!pickupLocation || pickupLocation.id === 'tsn') {
+      locateCustomerGps();
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Sync pickupInput text whenever pickupLocation changes (e.g. after GPS callback completes)
   useEffect(() => {
     if (pickupLocation?.name) {
       setPickupInput(pickupLocation.name);
+      // After GPS sets pickup, auto-focus the dropoff field
+      if (pickupLocation.id === 'gps-current') {
+        setGpsJustSet(true);
+        setTimeout(() => {
+          dropoffRef.current?.focus();
+          setGpsJustSet(false);
+        }, 300);
+      }
     }
   }, [pickupLocation]);
 
@@ -368,8 +386,6 @@ function BookingScreen({ user, onBook }) {
   const selectedVehicle = VEHICLE_TYPES.find(v => v.id === selectedVehicleId);
   const fare = calcFare(selectedVehicleId, distKm);
 
-  // Only trigger the geolocation request — the callback inside locateCustomerGps
-  // will update pickupLocation with real GPS coords when the browser responds.
   const handleGps = () => {
     locateCustomerGps();
   };
@@ -379,13 +395,13 @@ function BookingScreen({ user, onBook }) {
   return (
     <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #0a0a14 0%, #0d1a0d 40%, #0a0a14 100%)', display: 'flex', flexDirection: 'column' }}>
       {/* Header */}
-      <div style={{ padding: '16px 20px 12px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <div style={{ padding: '14px 16px 10px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{ width: '36px', height: '36px', background: 'linear-gradient(135deg,#22c55e,#16a34a)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px' }}>
+          <div style={{ width: '34px', height: '34px', background: 'linear-gradient(135deg,#22c55e,#16a34a)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 700, color: '#fff' }}>
             {user.name?.[0] || '👤'}
           </div>
           <div>
-            <div style={{ color: '#fff', fontWeight: 700, fontSize: '14px' }}>Xin chào, {user.name}!</div>
+            <div style={{ color: '#fff', fontWeight: 700, fontSize: '13px' }}>Xin chào, {user.name}!</div>
             <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '11px' }}>{user.phone}</div>
           </div>
           <div style={{ marginLeft: 'auto', background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', borderRadius: '20px', padding: '4px 10px', color: '#22c55e', fontSize: '11px', fontWeight: 600 }}>🟢 Online</div>
@@ -393,58 +409,143 @@ function BookingScreen({ user, onBook }) {
       </div>
 
       <div style={{ display: 'flex', flex: 1, flexDirection: 'column' }}>
-        {/* Map */}
-        <div style={{ height: '240px', position: 'relative' }}>
-          <MapView mode="customer" />
-          <button onClick={handleGps} disabled={isLocatingGps}
-            style={{ position: 'absolute', bottom: '12px', right: '12px', background: 'linear-gradient(135deg,#22c55e,#16a34a)', border: 'none', borderRadius: '12px', padding: '10px 14px', color: '#fff', fontWeight: 700, fontSize: '12px', cursor: 'pointer', boxShadow: '0 4px 16px rgba(34,197,94,0.4)', display: 'flex', alignItems: 'center', gap: '6px', zIndex: 10 }}>
-            {isLocatingGps ? '⏳' : '📍'} {isLocatingGps ? 'Đang xác định...' : 'Vị trí tôi'}
-          </button>
-        </div>
 
-        {/* Booking Panel */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '16px 16px 24px' }}>
+        {/* ── Address Inputs ABOVE Map ── */}
+        <div style={{ padding: '12px 14px 0', background: 'rgba(10,10,20,0.95)' }}>
+          <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '18px', overflow: 'hidden' }}>
 
-          {/* Location inputs */}
-          <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '14px', marginBottom: '14px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <AddressInput
-              label="Điểm đón"
-              value={pickupInput}
-              onChange={setPickupInput}
-              onSelect={s => { setPickupLocation({ name: s.name, address: s.address, coords: s.coords }); setPickupInput(s.name); }}
-              placeholder="Nhập địa chỉ đón..."
-              prefix="🟢"
-            />
-            <div style={{ height: '1px', background: 'rgba(255,255,255,0.06)', marginLeft: '44px' }} />
-            <AddressInput
-              label="Điểm đến"
-              value={dropoffInput}
-              onChange={setDropoffInput}
-              onSelect={s => { setDropoffLocation({ name: s.name, address: s.address, coords: s.coords }); setDropoffInput(s.name); }}
-              placeholder="Bạn muốn đi đâu?"
-              prefix="🔴"
-            />
+            {/* Pickup row */}
+            <div style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ padding: '0 14px', fontSize: '18px', flexShrink: 0 }}>🟢</div>
+              <div style={{ flex: 1, position: 'relative' }}>
+                <input
+                  value={pickupInput}
+                  onChange={e => setPickupInput(e.target.value)}
+                  placeholder={isLocatingGps ? '⏳ Đang xác định vị trí GPS...' : '📍 Điểm đón của bạn...'}
+                  style={{
+                    width: '100%', padding: '15px 0', background: 'transparent',
+                    border: 'none', outline: 'none', color: '#fff', fontSize: '14px',
+                    fontFamily: 'inherit', boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+              {/* GPS button inline */}
+              <button
+                onClick={handleGps}
+                disabled={isLocatingGps}
+                title="Lấy vị trí GPS thực của bạn"
+                style={{
+                  flexShrink: 0, marginRight: '10px',
+                  background: isLocatingGps ? 'rgba(34,197,94,0.1)' : 'linear-gradient(135deg,#22c55e,#16a34a)',
+                  border: 'none', borderRadius: '10px', padding: '7px 12px',
+                  color: '#fff', fontWeight: 700, fontSize: '11px', cursor: isLocatingGps ? 'not-allowed' : 'pointer',
+                  display: 'flex', alignItems: 'center', gap: '5px',
+                  boxShadow: isLocatingGps ? 'none' : '0 2px 10px rgba(34,197,94,0.4)',
+                  opacity: isLocatingGps ? 0.6 : 1,
+                  transition: 'all 0.2s',
+                  animation: isLocatingGps ? 'pulse 1.2s infinite' : 'none',
+                }}
+              >
+                {isLocatingGps ? '⏳' : '📍'} {isLocatingGps ? 'Định vị...' : 'Vị trí tôi'}
+              </button>
+            </div>
+
+            {/* Dropoff row */}
+            <div style={{
+              display: 'flex', alignItems: 'center',
+              background: !dropoffInput ? 'rgba(34,197,94,0.04)' : 'transparent',
+              transition: 'background 0.3s',
+            }}>
+              <div style={{ padding: '0 14px', fontSize: '18px', flexShrink: 0 }}>🔴</div>
+              <input
+                ref={dropoffRef}
+                value={dropoffInput}
+                onChange={e => {
+                  setDropoffInput(e.target.value);
+                  if (!e.target.value) setDropoffLocation(null);
+                }}
+                onKeyDown={e => {
+                  // If user presses Enter and typed something, search for it
+                  if (e.key === 'Enter' && dropoffInput.length > 2) {
+                    const match = ADDRESS_SUGGESTIONS.find(s =>
+                      s.name.toLowerCase().includes(dropoffInput.toLowerCase()) ||
+                      s.address.toLowerCase().includes(dropoffInput.toLowerCase())
+                    );
+                    if (match) {
+                      setDropoffLocation({ name: match.name, address: match.address, coords: match.coords });
+                      setDropoffInput(match.name);
+                      addToast(`✅ Điểm đến: ${match.name}`, 'success');
+                    }
+                  }
+                }}
+                placeholder={gpsJustSet ? '👆 Nhập nơi bạn muốn đến...' : 'Bạn muốn đi đâu?'}
+                style={{
+                  flex: 1, padding: '15px 0', background: 'transparent',
+                  border: 'none', outline: 'none', fontSize: '14px',
+                  fontFamily: 'inherit', boxSizing: 'border-box',
+                  color: dropoffInput ? '#fff' : 'rgba(255,255,255,0.6)',
+                  fontWeight: dropoffInput ? 500 : 400,
+                }}
+              />
+              {dropoffInput && (
+                <button onClick={() => { setDropoffInput(''); setDropoffLocation(null); }}
+                  style={{ padding: '0 14px', background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer', fontSize: '16px' }}>✕</button>
+              )}
+            </div>
+
+            {/* Autocomplete dropdown for dropoff */}
+            {dropoffInput.length > 1 && !dropoffLocation && (() => {
+              const filtered = ADDRESS_SUGGESTIONS.filter(s =>
+                s.name.toLowerCase().includes(dropoffInput.toLowerCase()) ||
+                s.address.toLowerCase().includes(dropoffInput.toLowerCase())
+              );
+              return filtered.length > 0 ? (
+                <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', maxHeight: '200px', overflowY: 'auto' }}>
+                  {filtered.map((s, i) => (
+                    <button key={i}
+                      onClick={() => { setDropoffLocation({ name: s.name, address: s.address, coords: s.coords }); setDropoffInput(s.name); }}
+                      style={{ display: 'flex', alignItems: 'center', gap: '12px', width: '100%', padding: '11px 14px', background: 'none', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.04)', color: '#fff', cursor: 'pointer', textAlign: 'left' }}
+                    >
+                      <span style={{ fontSize: '16px', flexShrink: 0 }}>📍</span>
+                      <div>
+                        <div style={{ fontSize: '13px', fontWeight: 600 }}>{s.name}</div>
+                        <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)' }}>{s.address}</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              ) : null;
+            })()}
           </div>
 
-          {/* Price preview */}
+          {/* Price preview bar */}
           {distKm > 0.1 && (
-            <div style={{ background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)', borderRadius: '14px', padding: '12px 14px', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ display: 'flex', gap: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)', borderRadius: '12px', padding: '10px 14px', marginTop: '10px' }}>
+              <div style={{ display: 'flex', gap: '20px' }}>
                 <div>
-                  <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '10px', fontWeight: 600, textTransform: 'uppercase' }}>Khoảng cách</div>
-                  <div style={{ color: '#fff', fontWeight: 700, fontSize: '16px' }}>{distKm.toFixed(1)} km</div>
+                  <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '10px', fontWeight: 600, textTransform: 'uppercase' }}>Khoảng cách</div>
+                  <div style={{ color: '#fff', fontWeight: 700, fontSize: '15px' }}>{distKm.toFixed(1)} km</div>
                 </div>
                 <div>
-                  <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '10px', fontWeight: 600, textTransform: 'uppercase' }}>Thời gian</div>
-                  <div style={{ color: '#fff', fontWeight: 700, fontSize: '16px' }}>~{etaMins} phút</div>
+                  <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '10px', fontWeight: 600, textTransform: 'uppercase' }}>Thời gian</div>
+                  <div style={{ color: '#fff', fontWeight: 700, fontSize: '15px' }}>~{etaMins} phút</div>
                 </div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '10px', fontWeight: 600, textTransform: 'uppercase' }}>Giá ước tính</div>
-                <div style={{ color: '#22c55e', fontWeight: 800, fontSize: '20px' }}>{formatVND(fare)}</div>
+                <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '10px', fontWeight: 600, textTransform: 'uppercase' }}>Giá ước tính</div>
+                <div style={{ color: '#22c55e', fontWeight: 800, fontSize: '18px' }}>{formatVND(fare)}</div>
               </div>
             </div>
           )}
+        </div>
+
+        {/* Map */}
+        <div style={{ height: '200px', position: 'relative', marginTop: '10px' }}>
+          <MapView mode="customer" />
+        </div>
+
+        {/* Booking Panel */}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '14px 14px 24px' }}>
 
           {/* Vehicle types */}
           <div style={{ marginBottom: '14px' }}>
@@ -521,6 +622,13 @@ function BookingScreen({ user, onBook }) {
           <div style={{ textAlign: 'center', marginTop: '8px', color: 'rgba(255,255,255,0.3)', fontSize: '11px' }}>Giá cố định · Không phụ thu ẩn · Thanh toán sau khi đến nơi</div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes pulse {
+          0%, 100% { opacity: 0.6; }
+          50% { opacity: 1; }
+        }
+      `}</style>
     </div>
   );
 }
