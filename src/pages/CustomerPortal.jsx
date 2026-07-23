@@ -204,9 +204,11 @@ function LoginScreen({ onSuccess }) {
       <div style={{ width: '100%', maxWidth: '380px' }}>
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <div style={{ fontSize: '56px', marginBottom: '12px' }}>🚕</div>
-          <h1 style={{ color: '#fff', fontSize: '28px', fontWeight: 800, margin: 0 }}>TAXI PRO</h1>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '14px', margin: '6px 0 0' }}>Đặt xe nhanh, an toàn & minh bạch</p>
+          <div style={{ display: 'inline-block', background: '#ffffff', padding: '8px 16px', borderRadius: '16px', boxShadow: '0 8px 30px rgba(0,0,0,0.5)', marginBottom: '14px' }}>
+            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ height: '65px', objectFit: 'contain' }} />
+          </div>
+          <h1 style={{ color: '#fff', fontSize: '28px', fontWeight: 900, margin: 0, letterSpacing: '1px' }}>TAXI TỰ DO</h1>
+          <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '14px', margin: '6px 0 0' }}>Đặt xe nhanh, an toàn & minh bạch</p>
         </div>
 
         <div style={{ background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '20px', padding: '28px 24px' }}>

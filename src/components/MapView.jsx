@@ -85,6 +85,32 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
   return (
     <div style={{ width: '100%', height: '100%', minHeight: '400px', borderRadius: '16px', overflow: 'hidden', position: 'relative', border: '1px solid rgba(255, 255, 255, 0.12)' }}>
       
+      {/* Floating TAXI TỰ DO Logo Brand Badge on Map */}
+      <div style={{
+        position: 'absolute',
+        top: '16px',
+        left: '16px',
+        zIndex: 1000,
+        background: 'rgba(15, 23, 42, 0.92)',
+        backdropFilter: 'blur(12px)',
+        border: '1px solid rgba(255, 255, 255, 0.18)',
+        borderRadius: '12px',
+        padding: '6px 12px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+        pointerEvents: 'auto'
+      }}>
+        <div style={{ background: '#fff', padding: '2px 6px', borderRadius: '6px', display: 'flex', alignItems: 'center' }}>
+          <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ height: '26px', objectFit: 'contain' }} />
+        </div>
+        <div>
+          <div style={{ color: '#fff', fontWeight: 900, fontSize: '13px', lineHeight: 1.1, letterSpacing: '0.4px' }}>TAXI TỰ DO</div>
+          <div style={{ color: '#10b981', fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.3px' }}>BẢN ĐỒ ĐIỀU XE TRỰC TUYẾN</div>
+        </div>
+      </div>
+
       {/* Floating GPS Location Target Button */}
       <button
         onClick={locateCustomerGps}

@@ -53,9 +53,11 @@ function CheckInScreen({ onStart }) {
     <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg,#0a0a14,#1a0d00,#0a0a14)', padding: '24px 16px 40px', overflowY: 'auto' }}>
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-        <div style={{ fontSize: '52px', marginBottom: '10px' }}>🎯</div>
-        <h1 style={{ color: '#fff', fontSize: '24px', fontWeight: 800, margin: '0 0 6px' }}>Bắt đầu ca làm việc</h1>
-        <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '14px', margin: 0 }}>
+        <div style={{ display: 'inline-block', background: '#ffffff', padding: '6px 14px', borderRadius: '14px', boxShadow: '0 6px 20px rgba(0,0,0,0.4)', marginBottom: '12px' }}>
+          <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ height: '50px', objectFit: 'contain' }} />
+        </div>
+        <h1 style={{ color: '#fff', fontSize: '24px', fontWeight: 900, margin: '0 0 6px', letterSpacing: '0.5px' }}>TAXI TỰ DO - DRIVER APP</h1>
+        <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '14px', margin: 0 }}>
           {new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit' })}
         </p>
       </div>

@@ -43,11 +43,16 @@ export default function InvoiceModal() {
         </button>
 
         {/* E-Invoice Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #e2e8f0', paddingBottom: '1.25rem', marginBottom: '1.25rem' }}>
-          <div>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a' }}>HÓA ĐƠN ĐIỆN TỬ GTGT</h2>
-            <div style={{ fontSize: '0.8rem', color: '#64748b' }}>CÔNG TY CỔ PHẦN VẬN TẢI FAST TAXI PRO</div>
-            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Mã số thuế: 0318899221 - Ký hiệu: C26T-FAST</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e2e8f0', paddingBottom: '1.25rem', marginBottom: '1.25rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ background: '#f8fafc', padding: '4px 8px', borderRadius: '10px', border: '1px solid #cbd5e1' }}>
+              <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ height: '45px', objectFit: 'contain' }} />
+            </div>
+            <div>
+              <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>HÓA ĐƠN ĐIỆN TỬ GTGT</h2>
+              <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#1e3a8a' }}>CÔNG TY CỔ PHẦN TAXI TỰ DO</div>
+              <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Mã số thuế: 0318899221 - Ký hiệu: C26T-TAXITUDO</div>
+            </div>
           </div>
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontWeight: 700, color: '#10b981', fontSize: '1rem' }}>{invoiceData.id}</div>

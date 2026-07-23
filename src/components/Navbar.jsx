@@ -78,17 +78,21 @@ export default function Navbar() {
         {/* Brand Logo */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
           <div style={{
-            width: '38px', height: '38px',
-            background: activePortalData?.gradient || 'linear-gradient(135deg,#22c55e,#16a34a)',
+            height: '42px',
+            padding: '2px 8px',
+            background: '#ffffff',
             borderRadius: '10px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: '20px',
-            boxShadow: `0 0 16px ${activePortalData?.glow || 'rgba(34,197,94,0.3)'}`,
+            boxShadow: `0 0 16px ${activePortalData?.glow || 'rgba(34,197,94,0.4)'}`,
+            border: '1.5px solid rgba(255,255,255,0.3)',
+            overflow: 'hidden',
             transition: 'all 0.4s ease'
-          }}>🚕</div>
-          <div style={{ lineHeight: 1.1 }}>
-            <div style={{ color: '#fff', fontWeight: 800, fontSize: '15px', letterSpacing: '0.5px' }}>TAXI PRO</div>
-            <div style={{ color: 'rgba(255,255,255,0.45)', fontSize: '10px', fontWeight: 500 }}>PLATFORM v3.0</div>
+          }}>
+            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ height: '36px', width: 'auto', objectFit: 'contain' }} />
+          </div>
+          <div style={{ lineHeight: 1.15 }}>
+            <div style={{ color: '#ffffff', fontWeight: 900, fontSize: '17px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>TAXI TỰ DO</div>
+            <div style={{ color: activePortalData?.color || '#22c55e', fontSize: '10px', fontWeight: 700, letterSpacing: '0.4px' }}>HỆ THỐNG ĐẶT XE & ĐIỀU XE</div>
           </div>
         </div>
 

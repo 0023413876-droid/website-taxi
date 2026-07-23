@@ -251,13 +251,13 @@ export default function DispatcherAdmin() {
 
       {/* DASHBOARD TOP HEADER SUMMARY */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', background: 'rgba(18, 24, 38, 0.6)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '16px', padding: '0.75rem 1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{ width: '40px', height: '40px', background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Sliders size={20} color="#fff" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+          <div style={{ background: '#ffffff', padding: '3px 8px', borderRadius: '10px', display: 'flex', alignItems: 'center', boxShadow: '0 4px 14px rgba(0,0,0,0.3)' }}>
+            <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ height: '36px', objectFit: 'contain' }} />
           </div>
           <div>
-            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0 }}>Màn hình Điều hành & Quản trị Trung tâm (Dispatcher Panel)</h2>
-            <p style={{ fontSize: '0.78rem', color: '#9ca3af', margin: 0 }}>Giao diện hợp nhất dành cho Tổng đài viên và Quản lý đội xe</p>
+            <h2 style={{ fontSize: '1.2rem', fontWeight: 900, margin: 0, color: '#ffffff' }}>TAXI TỰ DO - Trung Tâm Điều Hành & Quản Trị</h2>
+            <p style={{ fontSize: '0.78rem', color: '#9ca3af', margin: 0 }}>Giao diện hợp nhất dành cho Tổng đài viên và Quản lý đội xe TAXI TỰ DO</p>
           </div>
         </div>
 
