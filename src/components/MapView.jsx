@@ -147,14 +147,14 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
         top: '16px',
         right: '16px',
         zIndex: 1000,
-        background: 'rgba(15, 23, 42, 0.88)',
-        backdropFilter: 'blur(12px)',
-        border: '1px solid rgba(255, 255, 255, 0.2)',
-        borderRadius: '12px',
-        padding: '4px',
+        background: 'rgba(15, 23, 42, 0.92)',
+        backdropFilter: 'blur(16px)',
+        border: '1.5px solid rgba(255, 255, 255, 0.25)',
+        borderRadius: '14px',
+        padding: '5px',
         display: 'flex',
-        gap: '4px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.5)'
+        gap: '5px',
+        boxShadow: '0 8px 25px rgba(0,0,0,0.6)'
       }}>
         {[
           { id: 'voyager', label: '🗺️ Đô Thị HD' },
@@ -166,15 +166,16 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
             key={style.id}
             onClick={() => setMapStyle(style.id)}
             style={{
-              padding: '5px 10px',
-              borderRadius: '8px',
-              border: 'none',
-              background: mapStyle === style.id ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : 'transparent',
-              color: mapStyle === style.id ? '#fff' : 'rgba(255,255,255,0.7)',
+              padding: '6px 12px',
+              borderRadius: '10px',
+              border: mapStyle === style.id ? '1px solid rgba(255,255,255,0.4)' : '1px solid rgba(255,255,255,0.1)',
+              background: mapStyle === style.id ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : 'rgba(255,255,255,0.08)',
+              color: mapStyle === style.id ? '#ffffff' : 'rgba(255,255,255,0.85)',
               fontSize: '11px',
-              fontWeight: mapStyle === style.id ? 700 : 500,
+              fontWeight: mapStyle === style.id ? 800 : 600,
               cursor: 'pointer',
-              transition: 'all 0.2s'
+              transition: 'all 0.2s',
+              boxShadow: mapStyle === style.id ? '0 3px 12px rgba(59, 130, 246, 0.6)' : 'none'
             }}
           >
             {style.label}
@@ -216,13 +217,45 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
       )}
 
       <MapContainer center={centerCoords} zoom={13} scrollWheelZoom={true} style={{ width: '100%', height: '100%' }}>
-        {/* Modern Dynamic Tile Layer */}
-        <TileLayer
-          key={mapStyle}
-          attribution={currentTile.attribution}
-          url={currentTile.url}
-          subdomains={currentTile.subdomains}
-        />
+        {/* Render exact TileLayer based on mapStyle */}
+        {mapStyle === 'satellite' ? (
+          <>
+            <TileLayer
+              key="satellite-base"
+              attribution="Tiles &copy; Esri World Imagery"
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              maxZoom={19}
+            />
+            <TileLayer
+              key="satellite-labels"
+              url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}"
+              maxZoom={19}
+            />
+          </>
+        ) : mapStyle === 'dark' ? (
+          <TileLayer
+            key="dark"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"
+            subdomains={['a', 'b', 'c', 'd']}
+            maxZoom={20}
+          />
+        ) : mapStyle === 'osm' ? (
+          <TileLayer
+            key="osm"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            maxZoom={19}
+          />
+        ) : (
+          <TileLayer
+            key="voyager"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+            subdomains={['a', 'b', 'c', 'd']}
+            maxZoom={20}
+          />
+        )}
 
         <MapRecenter coords={driverCurrentCoords || centerCoords} />
         <MapEventsHandler onSelectCoords={onSelectCoords} />
