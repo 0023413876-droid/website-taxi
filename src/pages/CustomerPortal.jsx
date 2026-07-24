@@ -4,19 +4,31 @@ import { VEHICLE_TYPES } from '../data/vehicleTypes';
 import MapView from '../components/MapView';
 
 // ─── Address suggestions (local geocoding simulation) ─────────────────────────
+// ─── Address suggestions (local geocoding simulation) ─────────────────────────
 const ADDRESS_SUGGESTIONS = [
-  { name: 'Làng hoa Sa Đéc', address: 'Tân Quy Đông, TP. Sa Đéc, Đồng Tháp', coords: [10.3060, 105.7485] },
-  { name: 'Khu di tích Cụ Phó bảng Nguyễn Sinh Sắc', address: 'Phạm Hữu Lầu, Phường 4, TP. Cao Lãnh, Đồng Tháp', coords: [10.4485, 105.6268] },
-  { name: 'Vườn Quốc gia Tràm Chim', address: 'Thị trấn Tràm Chim, Huyện Tam Nông, Đồng Tháp', coords: [10.7412, 105.5180] },
-  { name: 'Công viên Văn Miếu Cao Lãnh', address: 'Đường Lý Thường Kiệt, Phường 1, TP. Cao Lãnh, Đồng Tháp', coords: [10.4552, 105.6325] },
-  { name: 'Khu du lịch Sinh thái Xẻo Quýt', address: 'Mỹ Long, Huyện Cao Lãnh, Đồng Tháp', coords: [10.4285, 105.7350] },
-  { name: 'Khu du lịch Sinh thái Gáo Giồng', address: 'Xã Gáo Giồng, Huyện Cao Lãnh, Đồng Tháp', coords: [10.5480, 105.5900] },
-  { name: 'Khu du lịch Đồng Sen Tháp Mười', address: 'Xã Mỹ Hòa, Huyện Tháp Mười, Đồng Tháp', coords: [10.5350, 105.8120] },
-  { name: 'Nhà cổ Huỳnh Thủy Lê', address: '255A Nguyễn Huệ, Phường 2, TP. Sa Đéc, Đồng Tháp', coords: [10.2975, 105.7592] },
-  { name: 'Siêu thị Co.opmart Cao Lãnh', address: '30 Tháng 4, Phường 1, TP. Cao Lãnh, Đồng Tháp', coords: [10.4530, 105.6310] },
-  { name: 'Bến xe Khách TP. Cao Lãnh', address: '71 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Đồng Tháp', coords: [10.4578, 105.6385] },
-  { name: 'Bến xe Khách TP. Sa Đéc', address: 'Đường Nguyễn Sinh Sắc, TP. Sa Đéc, Đồng Tháp', coords: [10.2950, 105.7520] },
-  { name: 'Cầu Cao Lãnh', address: 'Nối TP. Cao Lãnh & Huyện Lấp Vò, Đồng Tháp', coords: [10.4120, 105.6420] }
+  // 🎓 Trường học & Đại học
+  { name: 'Trường Đại học Đồng Tháp (DTHU)', address: '783 Phạm Hữu Lầu, Phường 6, TP. Cao Lãnh, Đồng Tháp', coords: [10.4572, 105.6290], category: 'school', icon: '🎓' },
+  { name: 'Trường Cao đẳng Đồng Tháp', address: '259 Thiên Hộ Dương, Phường 4, TP. Cao Lãnh, Đồng Tháp', coords: [10.4520, 105.6360], category: 'school', icon: '🏫' },
+  { name: 'Trường Cao đẳng Y tế Đồng Tháp', address: '312 Nguyễn Thái Học, Phường 4, TP. Cao Lãnh, Đồng Tháp', coords: [10.4490, 105.6315], category: 'school', icon: '🏥' },
+  { name: 'Trường THPT Chuyên Nguyễn Quang Diêu', address: 'Tân Việt Hòa, Phường 6, TP. Cao Lãnh, Đồng Tháp', coords: [10.4605, 105.6355], category: 'school', icon: '🏫' },
+  { name: 'Trường THPT Chuyên Nguyễn Đình Chiểu', address: 'Đường Hùng Vương, Phường 1, TP. Sa Đéc, Đồng Tháp', coords: [10.3015, 105.7535], category: 'school', icon: '🏫' },
+  { name: 'Trường THPT Thành phố Cao Lãnh', address: 'Đường 30/4, Phường 1, TP. Cao Lãnh, Đồng Tháp', coords: [10.4540, 105.6340], category: 'school', icon: '🏫' },
+
+  // 🌾 Du lịch & Di tích
+  { name: 'Làng hoa Sa Đéc', address: 'Tân Quy Đông, TP. Sa Đéc, Đồng Tháp', coords: [10.3060, 105.7485], category: 'tourist', icon: '🌺' },
+  { name: 'Khu di tích Cụ Phó bảng Nguyễn Sinh Sắc', address: 'Phạm Hữu Lầu, Phường 4, TP. Cao Lãnh, Đồng Tháp', coords: [10.4485, 105.6268], category: 'tourist', icon: '🏛️' },
+  { name: 'Vườn Quốc gia Tràm Chim', address: 'Thị trấn Tràm Chim, Huyện Tam Nông, Đồng Tháp', coords: [10.7412, 105.5180], category: 'tourist', icon: '🌿' },
+  { name: 'Công viên Văn Miếu Cao Lãnh', address: 'Đường Lý Thường Kiệt, Phường 1, TP. Cao Lãnh, Đồng Tháp', coords: [10.4552, 105.6325], category: 'tourist', icon: '🌳' },
+  { name: 'Khu du lịch Sinh thái Xẻo Quýt', address: 'Mỹ Long, Huyện Cao Lãnh, Đồng Tháp', coords: [10.4285, 105.7350], category: 'tourist', icon: '🚣' },
+  { name: 'Khu du lịch Sinh thái Gáo Giồng', address: 'Xã Gáo Giồng, Huyện Cao Lãnh, Đồng Tháp', coords: [10.5480, 105.5900], category: 'tourist', icon: '🏞️' },
+  { name: 'Khu du lịch Đồng Sen Tháp Mười', address: 'Xã Mỹ Hòa, Huyện Tháp Mười, Đồng Tháp', coords: [10.5350, 105.8120], category: 'tourist', icon: '🪷' },
+  { name: 'Nhà cổ Huỳnh Thủy Lê', address: '255A Nguyễn Huệ, Phường 2, TP. Sa Đéc, Đồng Tháp', coords: [10.2975, 105.7592], category: 'tourist', icon: '⛩️' },
+
+  // 🚍 Tiện ích & Bến xe
+  { name: 'Siêu thị Co.opmart Cao Lãnh', address: '30 Tháng 4, Phường 1, TP. Cao Lãnh, Đồng Tháp', coords: [10.4530, 105.6310], category: 'utility', icon: '🛒' },
+  { name: 'Bến xe Khách TP. Cao Lãnh', address: '71 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Đồng Tháp', coords: [10.4578, 105.6385], category: 'utility', icon: '🚍' },
+  { name: 'Bến xe Khách TP. Sa Đéc', address: 'Đường Nguyễn Sinh Sắc, TP. Sa Đéc, Đồng Tháp', coords: [10.2950, 105.7520], category: 'utility', icon: '🚌' },
+  { name: 'Cầu Cao Lãnh', address: 'Nối TP. Cao Lãnh & Huyện Lấp Vò, Đồng Tháp', coords: [10.4120, 105.6420], category: 'utility', icon: '🌉' }
 ];
 
 const formatVND = (n) => Math.round(n).toLocaleString('vi-VN') + 'đ';
@@ -361,6 +373,7 @@ function BookingScreen({ user, onBook }) {
   const [notes, setNotes] = useState('');
   const [payMethod, setPayMethod] = useState('cash');
   const [gpsJustSet, setGpsJustSet] = useState(false);
+  const [locCategory, setLocCategory] = useState('all'); // 'all' | 'school' | 'tourist' | 'utility'
   const dropoffRef = useRef(null);
 
   // Auto-request GPS on mount if no pickup selected yet
@@ -529,12 +542,43 @@ function BookingScreen({ user, onBook }) {
           <div style={{ marginTop: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(34,197,94,0.25)', borderRadius: '14px', padding: '10px 12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
               <div style={{ color: '#22c55e', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                🌾 CHỌN NHANH ĐIỂM ĐẾN TẠI ĐỒNG THÁP
+                📍 CHỌN NHANH ĐIỂM ĐẾN TẠI ĐỒNG THÁP
               </div>
               <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)' }}>Click 1 chạm</span>
             </div>
+
+            {/* Category tabs */}
+            <div style={{ display: 'flex', gap: '6px', marginBottom: '8px', overflowX: 'auto', scrollbarWidth: 'none' }}>
+              {[
+                { id: 'all', label: 'Tất cả' },
+                { id: 'school', label: '🎓 Trường học & ĐH' },
+                { id: 'tourist', label: '🌾 Du lịch & Di tích' },
+                { id: 'utility', label: '🚍 Bến xe & Tiện ích' }
+              ].map(cat => (
+                <button
+                  key={cat.id}
+                  onClick={() => setLocCategory(cat.id)}
+                  style={{
+                    padding: '3px 10px',
+                    borderRadius: '12px',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    background: locCategory === cat.id ? 'rgba(34,197,94,0.25)' : 'rgba(255,255,255,0.05)',
+                    border: locCategory === cat.id ? '1px solid #22c55e' : '1px solid rgba(255,255,255,0.08)',
+                    color: locCategory === cat.id ? '#86efac' : 'rgba(255,255,255,0.6)',
+                    transition: 'all 0.2s',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Chips List */}
             <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'thin' }}>
-              {ADDRESS_SUGGESTIONS.map((loc, idx) => {
+              {ADDRESS_SUGGESTIONS.filter(loc => locCategory === 'all' || loc.category === locCategory).map((loc, idx) => {
                 const isSelected = dropoffLocation?.name === loc.name;
                 return (
                   <button
@@ -556,10 +600,14 @@ function BookingScreen({ user, onBook }) {
                       cursor: 'pointer',
                       whiteSpace: 'nowrap',
                       transition: 'all 0.2s',
-                      boxShadow: isSelected ? '0 2px 12px rgba(244,63,94,0.5)' : 'none'
+                      boxShadow: isSelected ? '0 2px 12px rgba(244,63,94,0.5)' : 'none',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px'
                     }}
                   >
-                    {isSelected ? '🔴 ' : '📍 '} {loc.name}
+                    <span>{isSelected ? '🔴' : (loc.icon || '📍')}</span>
+                    <span>{loc.name}</span>
                   </button>
                 );
               })}

@@ -1,80 +1,142 @@
 export const PRESET_LOCATIONS = [
+  // 🎓 TRƯỜNG HỌC & ĐẠI HỌC AT ĐỒNG THÁP
+  {
+    id: 'dthu',
+    name: 'Trường Đại học Đồng Tháp (DTHU)',
+    address: '783 Phạm Hữu Lầu, Phường 6, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4572, 105.6290],
+    icon: 'school',
+    category: 'school'
+  },
+  {
+    id: 'caodang_dongthap',
+    name: 'Trường Cao đẳng Đồng Tháp',
+    address: '259 Thiên Hộ Dương, Phường 4, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4520, 105.6360],
+    icon: 'school',
+    category: 'school'
+  },
+  {
+    id: 'caodang_yte_dongthap',
+    name: 'Trường Cao đẳng Y tế Đồng Tháp',
+    address: '312 Nguyễn Thái Học, Phường 4, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4490, 105.6315],
+    icon: 'school',
+    category: 'school'
+  },
+  {
+    id: 'thpt_nguyenquangdieu',
+    name: 'Trường THPT Chuyên Nguyễn Quang Diêu',
+    address: 'Tân Việt Hòa, Phường 6, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4605, 105.6355],
+    icon: 'school',
+    category: 'school'
+  },
+  {
+    id: 'thpt_nguyendinhchieu',
+    name: 'Trường THPT Chuyên Nguyễn Đình Chiểu',
+    address: 'Đường Hùng Vương, Phường 1, TP. Sa Đéc, Đồng Tháp',
+    coords: [10.3015, 105.7535],
+    icon: 'school',
+    category: 'school'
+  },
+  {
+    id: 'thpt_caolanh',
+    name: 'Trường THPT Thành phố Cao Lãnh',
+    address: 'Đường 30/4, Phường 1, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4540, 105.6340],
+    icon: 'school',
+    category: 'school'
+  },
+
+  // 🌾 ĐỊA ĐIỂM DU LỊCH & TIỆN ÍCH ĐỒNG THÁP
   {
     id: 'vanmieu_caolanh',
     name: 'Công viên Văn Miếu Cao Lãnh',
     address: 'Đường Lý Thường Kiệt, Phường 1, TP. Cao Lãnh, Đồng Tháp',
     coords: [10.4552, 105.6325],
-    icon: 'landmark'
+    icon: 'landmark',
+    category: 'tourist'
   },
   {
     id: 'nguyensinhsac',
     name: 'Khu di tích Cụ Phó bảng Nguyễn Sinh Sắc',
     address: 'Phạm Hữu Lầu, Phường 4, TP. Cao Lãnh, Đồng Tháp',
     coords: [10.4485, 105.6268],
-    icon: 'building'
+    icon: 'building',
+    category: 'tourist'
   },
   {
     id: 'langhoa_sadec',
     name: 'Làng hoa Sa Đéc',
     address: 'Đường Hoa Sa Đéc, Tân Quy Đông, TP. Sa Đéc, Đồng Tháp',
     coords: [10.3060, 105.7485],
-    icon: 'map-pin'
+    icon: 'map-pin',
+    category: 'tourist'
   },
   {
     id: 'nhaco_huynhthuyle',
     name: 'Nhà cổ Huỳnh Thủy Lê',
     address: '255A Nguyễn Huệ, Phường 2, TP. Sa Đéc, Đồng Tháp',
     coords: [10.2975, 105.7592],
-    icon: 'building'
+    icon: 'building',
+    category: 'tourist'
   },
   {
     id: 'tramchim',
     name: 'Vườn Quốc gia Tràm Chim',
     address: 'Khóm 4, Thị trấn Tràm Chim, Huyện Tam Nông, Đồng Tháp',
     coords: [10.7412, 105.5180],
-    icon: 'map-pin'
+    icon: 'map-pin',
+    category: 'tourist'
   },
   {
     id: 'xeoquyt',
     name: 'Khu du lịch Sinh thái Xẻo Quýt',
     address: 'Mỹ Long, Huyện Cao Lãnh, Đồng Tháp',
     coords: [10.4285, 105.7350],
-    icon: 'map-pin'
+    icon: 'map-pin',
+    category: 'tourist'
   },
   {
     id: 'gaogiong',
     name: 'Khu du lịch Sinh thái Gáo Giồng',
     address: 'Ấp 6, Xã Gáo Giồng, Huyện Cao Lãnh, Đồng Tháp',
     coords: [10.5480, 105.5900],
-    icon: 'map-pin'
+    icon: 'map-pin',
+    category: 'tourist'
   },
   {
     id: 'dongsenthapmuoi',
     name: 'Khu du lịch Đồng Sen Tháp Mười',
     address: 'Xã Mỹ Hòa, Huyện Tháp Mười, Đồng Tháp',
     coords: [10.5350, 105.8120],
-    icon: 'map-pin'
+    icon: 'map-pin',
+    category: 'tourist'
   },
   {
     id: 'coopmart_caolanh',
     name: 'Siêu thị Co.opmart Cao Lãnh',
     address: '30 Tháng 4, Phường 1, TP. Cao Lãnh, Đồng Tháp',
     coords: [10.4530, 105.6310],
-    icon: 'shopping-bag'
+    icon: 'shopping-bag',
+    category: 'utility'
   },
   {
     id: 'benxe_caolanh',
     name: 'Bến xe Khách TP. Cao Lãnh',
     address: '71 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Đồng Tháp',
     coords: [10.4578, 105.6385],
-    icon: 'navigation'
+    icon: 'navigation',
+    category: 'utility'
   },
   {
     id: 'benxe_sadec',
     name: 'Bến xe Khách TP. Sa Đéc',
     address: 'Đường Nguyễn Sinh Sắc, TP. Sa Đéc, Đồng Tháp',
     coords: [10.2950, 105.7520],
-    icon: 'navigation'
+    icon: 'navigation',
+    category: 'utility'
   }
 ];
 

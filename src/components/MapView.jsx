@@ -62,6 +62,8 @@ function MapEventsHandler({ onSelectCoords }) {
 }
 
 export default function MapView({ onSelectCoords, isSelectingTarget }) {
+  const [mapStyle, setMapStyle] = React.useState('voyager'); // 'voyager' | 'dark' | 'satellite' | 'osm'
+
   const { 
     pickupLocation, 
     dropoffLocation, 
@@ -74,13 +76,36 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
     isLocatingGps
   } = useTaxi();
 
-  const centerCoords = pickupLocation ? pickupLocation.coords : customerGpsCoords || [10.7769, 106.7009];
+  const centerCoords = pickupLocation ? pickupLocation.coords : customerGpsCoords || [10.4552, 105.6325];
 
   // Route Polyline coords
   const routePolyline =
     pickupLocation && dropoffLocation
       ? [pickupLocation.coords, dropoffLocation.coords]
       : [];
+
+  const tileProviders = {
+    voyager: {
+      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: 'abcd'
+    },
+    dark: {
+      url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: 'abcd'
+    },
+    satellite: {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+    },
+    osm: {
+      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }
+  };
+
+  const currentTile = tileProviders[mapStyle] || tileProviders.voyager;
 
   return (
     <div style={{ width: '100%', height: '100%', minHeight: '400px', borderRadius: '16px', overflow: 'hidden', position: 'relative', border: '1px solid rgba(255, 255, 255, 0.12)' }}>
@@ -114,6 +139,47 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
           }}>TAXI TỰ DO</div>
           <div style={{ color: '#10b981', fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.3px' }}>BẢN ĐỒ ĐIỀU XE TRỰC TUYẾN</div>
         </div>
+      </div>
+
+      {/* Floating Map Tile Switcher */}
+      <div style={{
+        position: 'absolute',
+        top: '16px',
+        right: '16px',
+        zIndex: 1000,
+        background: 'rgba(15, 23, 42, 0.88)',
+        backdropFilter: 'blur(12px)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        borderRadius: '12px',
+        padding: '4px',
+        display: 'flex',
+        gap: '4px',
+        boxShadow: '0 4px 20px rgba(0,0,0,0.5)'
+      }}>
+        {[
+          { id: 'voyager', label: '🗺️ Đô Thị HD' },
+          { id: 'dark', label: '🌙 Ban Đêm' },
+          { id: 'satellite', label: '🛰️ Vệ Tinh' },
+          { id: 'osm', label: '📍 Chuẩn' }
+        ].map(style => (
+          <button
+            key={style.id}
+            onClick={() => setMapStyle(style.id)}
+            style={{
+              padding: '5px 10px',
+              borderRadius: '8px',
+              border: 'none',
+              background: mapStyle === style.id ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : 'transparent',
+              color: mapStyle === style.id ? '#fff' : 'rgba(255,255,255,0.7)',
+              fontSize: '11px',
+              fontWeight: mapStyle === style.id ? 700 : 500,
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+          >
+            {style.label}
+          </button>
+        ))}
       </div>
 
       {/* Floating GPS Location Target Button */}
@@ -150,10 +216,12 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
       )}
 
       <MapContainer center={centerCoords} zoom={13} scrollWheelZoom={true} style={{ width: '100%', height: '100%' }}>
-        {/* OpenStreetMap Tile Layer */}
+        {/* Modern Dynamic Tile Layer */}
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          key={mapStyle}
+          attribution={currentTile.attribution}
+          url={currentTile.url}
+          subdomains={currentTile.subdomains}
         />
 
         <MapRecenter coords={driverCurrentCoords || centerCoords} />
