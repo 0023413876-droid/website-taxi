@@ -217,7 +217,7 @@ function LoginScreen({ onSuccess }) {
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
           <div style={{ display: 'inline-flex', width: '96px', height: '96px', background: '#ffffff', borderRadius: '50%', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 40px rgba(0,0,0,0.6), 0 0 25px rgba(59, 130, 246, 0.4)', border: '3px solid rgba(255,255,255,0.8)', overflow: 'hidden', marginBottom: '16px' }}>
-            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <h1 style={{
             background: 'linear-gradient(135deg, #ffffff 30%, #38bdf8 100%)',
@@ -376,6 +376,9 @@ function BookingScreen({ user, onBook }) {
   const [locCategory, setLocCategory] = useState('all'); // 'all' | 'school' | 'tourist' | 'utility'
   const dropoffRef = useRef(null);
 
+  // Target selection mode for quick chips: 'dropoff' | 'pickup'
+  const [targetMode, setTargetMode] = useState('dropoff');
+
   // Auto-request GPS on mount if no pickup selected yet
   useEffect(() => {
     if (!pickupLocation || pickupLocation.id === 'tsn') {
@@ -384,20 +387,62 @@ function BookingScreen({ user, onBook }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sync pickupInput text whenever pickupLocation changes (e.g. after GPS callback completes)
+  // Sync pickupInput text whenever pickupLocation changes
   useEffect(() => {
     if (pickupLocation?.name) {
       setPickupInput(pickupLocation.name);
-      // After GPS sets pickup, auto-focus the dropoff field
-      if (pickupLocation.id === 'gps-current') {
-        setGpsJustSet(true);
-        setTimeout(() => {
-          dropoffRef.current?.focus();
-          setGpsJustSet(false);
-        }, 300);
-      }
     }
   }, [pickupLocation]);
+
+  // Sync dropoffInput text whenever dropoffLocation changes
+  useEffect(() => {
+    if (dropoffLocation?.name) {
+      setDropoffInput(dropoffLocation.name);
+    }
+  }, [dropoffLocation]);
+
+  // Handle smart location selection (prevents pickup == dropoff conflict)
+  const handleSelectLoc = (loc, forceMode = null) => {
+    const mode = forceMode || targetMode;
+    if (mode === 'dropoff') {
+      if (pickupLocation && (pickupLocation.name === loc.name || (pickupLocation.coords && Math.abs(pickupLocation.coords[0] - loc.coords[0]) < 0.0001))) {
+        // Same as pickup! Set pickup to customer GPS location
+        const gpsLoc = {
+          id: 'gps-current',
+          name: `📍 Vị trí GPS hiện tại`,
+          address: `Định vị thực tế thiết bị`,
+          coords: customerGpsCoords || [10.4552, 105.6325]
+        };
+        setPickupLocation(gpsLoc);
+        addToast(`🎯 Đã chọn điểm đến: ${loc.name} (Điểm đón tự động là vị trí GPS hiện tại)`, 'info');
+      } else {
+        addToast(`🎯 Đã chọn điểm đến: ${loc.name}`, 'success');
+      }
+      setDropoffLocation({ name: loc.name, address: loc.address, coords: loc.coords });
+      setDropoffInput(loc.name);
+    } else {
+      if (dropoffLocation && (dropoffLocation.name === loc.name || (dropoffLocation.coords && Math.abs(dropoffLocation.coords[0] - loc.coords[0]) < 0.0001))) {
+        setDropoffLocation(null);
+      }
+      setPickupLocation({ name: loc.name, address: loc.address, coords: loc.coords });
+      setPickupInput(loc.name);
+      addToast(`🟢 Đã chọn điểm đón: ${loc.name}`, 'success');
+    }
+  };
+
+  const swapLocations = () => {
+    if (pickupLocation && dropoffLocation) {
+      const tempP = pickupLocation;
+      const tempD = dropoffLocation;
+      setPickupLocation(tempD);
+      setDropoffLocation(tempP);
+      addToast('⇄ Đã đảo điểm đón ↔ điểm đến!', 'info');
+    } else if (pickupLocation) {
+      setDropoffLocation(pickupLocation);
+      setPickupLocation(null);
+      addToast('⇄ Đã chuyển điểm đón thành điểm đến!', 'info');
+    }
+  };
 
   const pickup = pickupLocation;
   const dropoff = dropoffLocation;
@@ -440,7 +485,9 @@ function BookingScreen({ user, onBook }) {
               <div style={{ flex: 1, position: 'relative' }}>
                 <input
                   value={pickupInput}
-                  onChange={e => setPickupInput(e.target.value)}
+                  onChange={e => {
+                    setPickupInput(e.target.value);
+                  }}
                   placeholder={isLocatingGps ? '⏳ Đang xác định vị trí GPS...' : '📍 Điểm đón của bạn...'}
                   style={{
                     width: '100%', padding: '15px 0', background: 'transparent',
@@ -470,10 +517,31 @@ function BookingScreen({ user, onBook }) {
               </button>
             </div>
 
+            {/* Swap button bar */}
+            <div style={{ display: 'flex', justifyContent: 'center', background: 'rgba(255,255,255,0.02)', padding: '2px 0', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+              <button
+                onClick={swapLocations}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#38bdf8',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '2px 12px'
+                }}
+              >
+                ⇄ Đổi vị trí Đón ↔ Đến
+              </button>
+            </div>
+
             {/* Dropoff row */}
             <div style={{
               display: 'flex', alignItems: 'center',
-              background: !dropoffInput ? 'rgba(34,197,94,0.04)' : 'transparent',
+              background: !dropoffInput ? 'rgba(244,63,94,0.06)' : 'transparent',
               transition: 'background 0.3s',
             }}>
               <div style={{ padding: '0 14px', fontSize: '18px', flexShrink: 0 }}>🔴</div>
@@ -482,19 +550,15 @@ function BookingScreen({ user, onBook }) {
                 value={dropoffInput}
                 onChange={e => {
                   setDropoffInput(e.target.value);
-                  if (!e.target.value) setDropoffLocation(null);
                 }}
                 onKeyDown={e => {
-                  // If user presses Enter and typed something, search for it
                   if (e.key === 'Enter' && dropoffInput.length > 2) {
                     const match = ADDRESS_SUGGESTIONS.find(s =>
                       s.name.toLowerCase().includes(dropoffInput.toLowerCase()) ||
                       s.address.toLowerCase().includes(dropoffInput.toLowerCase())
                     );
                     if (match) {
-                      setDropoffLocation({ name: match.name, address: match.address, coords: match.coords });
-                      setDropoffInput(match.name);
-                      addToast(`✅ Điểm đến: ${match.name}`, 'success');
+                      handleSelectLoc(match, 'dropoff');
                     }
                   }
                 }}
@@ -514,7 +578,7 @@ function BookingScreen({ user, onBook }) {
             </div>
 
             {/* Autocomplete dropdown for dropoff */}
-            {dropoffInput.length > 1 && !dropoffLocation && (() => {
+            {dropoffInput.length > 1 && dropoffInput !== dropoffLocation?.name && (() => {
               const filtered = ADDRESS_SUGGESTIONS.filter(s =>
                 s.name.toLowerCase().includes(dropoffInput.toLowerCase()) ||
                 s.address.toLowerCase().includes(dropoffInput.toLowerCase())
@@ -523,10 +587,10 @@ function BookingScreen({ user, onBook }) {
                 <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', maxHeight: '200px', overflowY: 'auto' }}>
                   {filtered.map((s, i) => (
                     <button key={i}
-                      onClick={() => { setDropoffLocation({ name: s.name, address: s.address, coords: s.coords }); setDropoffInput(s.name); }}
+                      onClick={() => handleSelectLoc(s, 'dropoff')}
                       style={{ display: 'flex', alignItems: 'center', gap: '12px', width: '100%', padding: '11px 14px', background: 'none', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.04)', color: '#fff', cursor: 'pointer', textAlign: 'left' }}
                     >
-                      <span style={{ fontSize: '16px', flexShrink: 0 }}>📍</span>
+                      <span style={{ fontSize: '16px', flexShrink: 0 }}>{s.icon || '📍'}</span>
                       <div>
                         <div style={{ fontSize: '13px', fontWeight: 600 }}>{s.name}</div>
                         <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)' }}>{s.address}</div>
@@ -544,7 +608,26 @@ function BookingScreen({ user, onBook }) {
               <div style={{ color: '#22c55e', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '5px' }}>
                 📍 CHỌN NHANH ĐIỂM ĐẾN TẠI ĐỒNG THÁP
               </div>
-              <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)' }}>Click 1 chạm</span>
+              <div style={{ display: 'flex', gap: '4px' }}>
+                <button
+                  onClick={() => setTargetMode('dropoff')}
+                  style={{
+                    padding: '2px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 700, cursor: 'pointer',
+                    background: targetMode === 'dropoff' ? '#f43f5e' : 'rgba(255,255,255,0.08)', color: '#fff', border: 'none'
+                  }}
+                >
+                  🔴 Đặt Điểm Đến
+                </button>
+                <button
+                  onClick={() => setTargetMode('pickup')}
+                  style={{
+                    padding: '2px 8px', borderRadius: '6px', fontSize: '10px', fontWeight: 700, cursor: 'pointer',
+                    background: targetMode === 'pickup' ? '#22c55e' : 'rgba(255,255,255,0.08)', color: '#fff', border: 'none'
+                  }}
+                >
+                  🟢 Đặt Điểm Đón
+                </button>
+              </div>
             </div>
 
             {/* Category tabs */}
@@ -579,34 +662,32 @@ function BookingScreen({ user, onBook }) {
             {/* Chips List */}
             <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'thin' }}>
               {ADDRESS_SUGGESTIONS.filter(loc => locCategory === 'all' || loc.category === locCategory).map((loc, idx) => {
-                const isSelected = dropoffLocation?.name === loc.name;
+                const isSelectedDropoff = dropoffLocation?.name === loc.name;
+                const isSelectedPickup = pickupLocation?.name === loc.name;
+                const isSelected = isSelectedDropoff || isSelectedPickup;
                 return (
                   <button
                     key={idx}
-                    onClick={() => {
-                      setDropoffLocation({ name: loc.name, address: loc.address, coords: loc.coords });
-                      setDropoffInput(loc.name);
-                      addToast(`🎯 Đã chọn điểm đến: ${loc.name}`, 'success');
-                    }}
+                    onClick={() => handleSelectLoc(loc)}
                     style={{
                       flexShrink: 0,
                       padding: '7px 12px',
                       borderRadius: '20px',
-                      background: isSelected ? 'linear-gradient(135deg, #f43f5e, #e11d48)' : 'rgba(255, 255, 255, 0.08)',
-                      border: isSelected ? '1.5px solid #fda4af' : '1px solid rgba(255, 255, 255, 0.12)',
+                      background: isSelectedDropoff ? 'linear-gradient(135deg, #f43f5e, #e11d48)' : isSelectedPickup ? 'linear-gradient(135deg, #22c55e, #16a34a)' : 'rgba(255, 255, 255, 0.08)',
+                      border: isSelectedDropoff ? '1.5px solid #fda4af' : isSelectedPickup ? '1.5px solid #86efac' : '1px solid rgba(255, 255, 255, 0.12)',
                       color: '#fff',
                       fontSize: '12px',
                       fontWeight: isSelected ? 700 : 500,
                       cursor: 'pointer',
                       whiteSpace: 'nowrap',
                       transition: 'all 0.2s',
-                      boxShadow: isSelected ? '0 2px 12px rgba(244,63,94,0.5)' : 'none',
+                      boxShadow: isSelectedDropoff ? '0 2px 12px rgba(244,63,94,0.5)' : isSelectedPickup ? '0 2px 12px rgba(34,197,94,0.5)' : 'none',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '5px'
                     }}
                   >
-                    <span>{isSelected ? '🔴' : (loc.icon || '📍')}</span>
+                    <span>{isSelectedDropoff ? '🔴' : isSelectedPickup ? '🟢' : (loc.icon || '📍')}</span>
                     <span>{loc.name}</span>
                   </button>
                 );

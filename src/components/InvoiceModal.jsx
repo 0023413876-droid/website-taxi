@@ -46,7 +46,7 @@ export default function InvoiceModal() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e2e8f0', paddingBottom: '1.25rem', marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <div style={{ width: '52px', height: '52px', background: '#ffffff', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #cbd5e1', boxShadow: '0 2px 8px rgba(0,0,0,0.1)', overflow: 'hidden', flexShrink: 0 }}>
-              <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+              <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <div>
               <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>HÓA ĐƠN ĐIỆN TỬ GTGT</h2>

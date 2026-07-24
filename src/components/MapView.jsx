@@ -128,7 +128,7 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
         pointerEvents: 'auto'
       }}>
         <div style={{ width: '36px', height: '36px', background: '#ffffff', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid rgba(255,255,255,0.8)', overflow: 'hidden', flexShrink: 0 }}>
-          <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+          <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
         <div>
           <div style={{

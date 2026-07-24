@@ -88,7 +88,7 @@ export default function Navbar() {
             flexShrink: 0,
             transition: 'all 0.4s ease'
           }}>
-            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <div style={{ lineHeight: 1.15 }}>
             <div style={{

@@ -54,7 +54,7 @@ function CheckInScreen({ onStart }) {
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: '32px' }}>
         <div style={{ display: 'inline-flex', width: '84px', height: '84px', background: '#ffffff', borderRadius: '50%', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 30px rgba(0,0,0,0.5)', border: '3px solid rgba(255,255,255,0.8)', overflow: 'hidden', marginBottom: '14px' }}>
-          <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
+          <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
         <h1 style={{
           background: 'linear-gradient(135deg, #ffffff 30%, #f59e0b 100%)',
