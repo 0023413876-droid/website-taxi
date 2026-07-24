@@ -53,11 +53,16 @@ function CheckInScreen({ onStart }) {
     <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg,#0a0a14,#1a0d00,#0a0a14)', padding: '24px 16px 40px', overflowY: 'auto' }}>
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-        <div style={{ display: 'inline-block', background: '#ffffff', padding: '6px 14px', borderRadius: '14px', boxShadow: '0 6px 20px rgba(0,0,0,0.4)', marginBottom: '12px' }}>
-          <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ height: '50px', objectFit: 'contain' }} />
+        <div style={{ display: 'inline-flex', width: '84px', height: '84px', background: '#ffffff', borderRadius: '50%', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 30px rgba(0,0,0,0.5)', border: '3px solid rgba(255,255,255,0.8)', overflow: 'hidden', marginBottom: '14px' }}>
+          <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
         </div>
-        <h1 style={{ color: '#fff', fontSize: '24px', fontWeight: 900, margin: '0 0 6px', letterSpacing: '0.5px' }}>TAXI TỰ DO - DRIVER APP</h1>
-        <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '14px', margin: 0 }}>
+        <h1 style={{
+          background: 'linear-gradient(135deg, #ffffff 30%, #f59e0b 100%)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          fontSize: '25px', fontWeight: 900, margin: '0 0 6px', letterSpacing: '0.6px'
+        }}>TAXI TỰ DO - DRIVER APP</h1>
+        <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '14px', margin: 0 }}>
           {new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit' })}
         </p>
       </div>

@@ -5,18 +5,18 @@ import MapView from '../components/MapView';
 
 // ─── Address suggestions (local geocoding simulation) ─────────────────────────
 const ADDRESS_SUGGESTIONS = [
-  { name: 'Sân bay Tân Sơn Nhất', address: 'Tân Bình, TP.HCM', coords: [10.8189, 106.6578] },
-  { name: 'Bến Thành Market', address: 'Q.1, TP.HCM', coords: [10.7727, 106.6980] },
-  { name: 'Landmark 81', address: 'Bình Thạnh, TP.HCM', coords: [10.7950, 106.7218] },
-  { name: 'Đại học Quốc gia TP.HCM', address: 'Thủ Đức, TP.HCM', coords: [10.8796, 106.7883] },
-  { name: 'Bến xe Miền Đông', address: 'Bình Thạnh, TP.HCM', coords: [10.8147, 106.7106] },
-  { name: 'Bệnh viện Chợ Rẫy', address: 'Q.5, TP.HCM', coords: [10.7557, 106.6623] },
-  { name: 'Vincom Đồng Khởi', address: 'Q.1, TP.HCM', coords: [10.7786, 106.7025] },
-  { name: 'KCN Sóng Thần', address: 'Bình Dương', coords: [10.8920, 106.7510] },
-  { name: 'Ga Sài Gòn', address: 'Q.3, TP.HCM', coords: [10.7816, 106.6817] },
-  { name: 'Bến xe Miền Tây', address: 'Bình Tân, TP.HCM', coords: [10.7359, 106.6125] },
-  { name: 'AEON Mall Bình Tân', address: 'Bình Tân, TP.HCM', coords: [10.7497, 106.6028] },
-  { name: 'Đầm Sen Water Park', address: 'Q.11, TP.HCM', coords: [10.7597, 106.6357] },
+  { name: 'Làng hoa Sa Đéc', address: 'Tân Quy Đông, TP. Sa Đéc, Đồng Tháp', coords: [10.3060, 105.7485] },
+  { name: 'Khu di tích Cụ Phó bảng Nguyễn Sinh Sắc', address: 'Phạm Hữu Lầu, Phường 4, TP. Cao Lãnh, Đồng Tháp', coords: [10.4485, 105.6268] },
+  { name: 'Vườn Quốc gia Tràm Chim', address: 'Thị trấn Tràm Chim, Huyện Tam Nông, Đồng Tháp', coords: [10.7412, 105.5180] },
+  { name: 'Công viên Văn Miếu Cao Lãnh', address: 'Đường Lý Thường Kiệt, Phường 1, TP. Cao Lãnh, Đồng Tháp', coords: [10.4552, 105.6325] },
+  { name: 'Khu du lịch Sinh thái Xẻo Quýt', address: 'Mỹ Long, Huyện Cao Lãnh, Đồng Tháp', coords: [10.4285, 105.7350] },
+  { name: 'Khu du lịch Sinh thái Gáo Giồng', address: 'Xã Gáo Giồng, Huyện Cao Lãnh, Đồng Tháp', coords: [10.5480, 105.5900] },
+  { name: 'Khu du lịch Đồng Sen Tháp Mười', address: 'Xã Mỹ Hòa, Huyện Tháp Mười, Đồng Tháp', coords: [10.5350, 105.8120] },
+  { name: 'Nhà cổ Huỳnh Thủy Lê', address: '255A Nguyễn Huệ, Phường 2, TP. Sa Đéc, Đồng Tháp', coords: [10.2975, 105.7592] },
+  { name: 'Siêu thị Co.opmart Cao Lãnh', address: '30 Tháng 4, Phường 1, TP. Cao Lãnh, Đồng Tháp', coords: [10.4530, 105.6310] },
+  { name: 'Bến xe Khách TP. Cao Lãnh', address: '71 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Đồng Tháp', coords: [10.4578, 105.6385] },
+  { name: 'Bến xe Khách TP. Sa Đéc', address: 'Đường Nguyễn Sinh Sắc, TP. Sa Đéc, Đồng Tháp', coords: [10.2950, 105.7520] },
+  { name: 'Cầu Cao Lãnh', address: 'Nối TP. Cao Lãnh & Huyện Lấp Vò, Đồng Tháp', coords: [10.4120, 105.6420] }
 ];
 
 const formatVND = (n) => Math.round(n).toLocaleString('vi-VN') + 'đ';
@@ -204,11 +204,16 @@ function LoginScreen({ onSuccess }) {
       <div style={{ width: '100%', maxWidth: '380px' }}>
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <div style={{ display: 'inline-block', background: '#ffffff', padding: '8px 16px', borderRadius: '16px', boxShadow: '0 8px 30px rgba(0,0,0,0.5)', marginBottom: '14px' }}>
-            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ height: '65px', objectFit: 'contain' }} />
+          <div style={{ display: 'inline-flex', width: '96px', height: '96px', background: '#ffffff', borderRadius: '50%', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 40px rgba(0,0,0,0.6), 0 0 25px rgba(59, 130, 246, 0.4)', border: '3px solid rgba(255,255,255,0.8)', overflow: 'hidden', marginBottom: '16px' }}>
+            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
           </div>
-          <h1 style={{ color: '#fff', fontSize: '28px', fontWeight: 900, margin: 0, letterSpacing: '1px' }}>TAXI TỰ DO</h1>
-          <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '14px', margin: '6px 0 0' }}>Đặt xe nhanh, an toàn & minh bạch</p>
+          <h1 style={{
+            background: 'linear-gradient(135deg, #ffffff 30%, #38bdf8 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            fontSize: '30px', fontWeight: 900, margin: 0, letterSpacing: '1.2px'
+          }}>TAXI TỰ DO</h1>
+          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '14px', margin: '6px 0 0' }}>Đặt xe nhanh, an toàn & minh bạch</p>
         </div>
 
         <div style={{ background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '20px', padding: '28px 24px' }}>
@@ -518,6 +523,47 @@ function BookingScreen({ user, onBook }) {
                 </div>
               ) : null;
             })()}
+          </div>
+
+          {/* Quick Select Dong Thap Destination Chips */}
+          <div style={{ marginTop: '10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(34,197,94,0.25)', borderRadius: '14px', padding: '10px 12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+              <div style={{ color: '#22c55e', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                🌾 CHỌN NHANH ĐIỂM ĐẾN TẠI ĐỒNG THÁP
+              </div>
+              <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)' }}>Click 1 chạm</span>
+            </div>
+            <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'thin' }}>
+              {ADDRESS_SUGGESTIONS.map((loc, idx) => {
+                const isSelected = dropoffLocation?.name === loc.name;
+                return (
+                  <button
+                    key={idx}
+                    onClick={() => {
+                      setDropoffLocation({ name: loc.name, address: loc.address, coords: loc.coords });
+                      setDropoffInput(loc.name);
+                      addToast(`🎯 Đã chọn điểm đến: ${loc.name}`, 'success');
+                    }}
+                    style={{
+                      flexShrink: 0,
+                      padding: '7px 12px',
+                      borderRadius: '20px',
+                      background: isSelected ? 'linear-gradient(135deg, #f43f5e, #e11d48)' : 'rgba(255, 255, 255, 0.08)',
+                      border: isSelected ? '1.5px solid #fda4af' : '1px solid rgba(255, 255, 255, 0.12)',
+                      color: '#fff',
+                      fontSize: '12px',
+                      fontWeight: isSelected ? 700 : 500,
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      transition: 'all 0.2s',
+                      boxShadow: isSelected ? '0 2px 12px rgba(244,63,94,0.5)' : 'none'
+                    }}
+                  >
+                    {isSelected ? '🔴 ' : '📍 '} {loc.name}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Price preview bar */}

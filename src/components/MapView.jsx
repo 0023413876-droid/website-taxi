@@ -91,22 +91,27 @@ export default function MapView({ onSelectCoords, isSelectingTarget }) {
         top: '16px',
         left: '16px',
         zIndex: 1000,
-        background: 'rgba(15, 23, 42, 0.92)',
-        backdropFilter: 'blur(12px)',
-        border: '1px solid rgba(255, 255, 255, 0.18)',
-        borderRadius: '12px',
-        padding: '6px 12px',
+        background: 'rgba(15, 23, 42, 0.9)',
+        backdropFilter: 'blur(16px)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        borderRadius: '14px',
+        padding: '6px 14px',
         display: 'flex',
         alignItems: 'center',
         gap: '10px',
-        boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
         pointerEvents: 'auto'
       }}>
-        <div style={{ background: '#fff', padding: '2px 6px', borderRadius: '6px', display: 'flex', alignItems: 'center' }}>
-          <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ height: '26px', objectFit: 'contain' }} />
+        <div style={{ width: '36px', height: '36px', background: '#ffffff', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid rgba(255,255,255,0.8)', overflow: 'hidden', flexShrink: 0 }}>
+          <img src="/logo.jpg" alt="Taxi Tự Do Logo" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
         </div>
         <div>
-          <div style={{ color: '#fff', fontWeight: 900, fontSize: '13px', lineHeight: 1.1, letterSpacing: '0.4px' }}>TAXI TỰ DO</div>
+          <div style={{
+            background: 'linear-gradient(135deg, #ffffff, #60a5fa)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            fontWeight: 900, fontSize: '13px', lineHeight: 1.1, letterSpacing: '0.4px'
+          }}>TAXI TỰ DO</div>
           <div style={{ color: '#10b981', fontSize: '9.5px', fontWeight: 700, letterSpacing: '0.3px' }}>BẢN ĐỒ ĐIỀU XE TRỰC TUYẾN</div>
         </div>
       </div>

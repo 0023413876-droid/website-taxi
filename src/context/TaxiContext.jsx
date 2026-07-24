@@ -41,7 +41,7 @@ export function TaxiProvider({ children }) {
   const [tripHistory, setTripHistory] = useState(INITIAL_TRIP_HISTORY);
 
   // Customer Live GPS Location
-  const [customerGpsCoords, setCustomerGpsCoords] = useState([10.7769, 106.7009]); // Default HCMC Center
+  const [customerGpsCoords, setCustomerGpsCoords] = useState([10.4552, 105.6325]); // Default Cao Lãnh, Đồng Tháp Center
   const [isLocatingGps, setIsLocatingGps] = useState(false);
 
   const locateCustomerGps = () => {
@@ -62,18 +62,18 @@ export function TaxiProvider({ children }) {
           addToast('🎯 Đã định vị chính xác vị trí GPS hiện tại của bạn!', 'success');
         },
         (err) => {
-          console.warn('GPS Error or Permission Denied, using fallback HCMC center:', err);
-          const fallbackCoords = [10.7769, 106.7009];
+          console.warn('GPS Error or Permission Denied, using fallback Dong Thap center:', err);
+          const fallbackCoords = [10.4552, 105.6325];
           setCustomerGpsCoords(fallbackCoords);
           const gpsLoc = {
             id: 'gps-current',
-            name: `📍 Vị trí mô phỏng (Trung Tâm TP.HCM)`,
-            address: `Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh (mô phỏng)`,
+            name: `📍 Vị trí mô phỏng (TP. Cao Lãnh, Đồng Tháp)`,
+            address: `Công viên Văn Miếu, Phường 1, TP. Cao Lãnh, Đồng Tháp (mô phỏng)`,
             coords: fallbackCoords
           };
           setPickupLocation(gpsLoc);
           setIsLocatingGps(false);
-          addToast('⚠️ Không lấy được GPS thực — đang dùng vị trí mô phỏng (Trung tâm TP.HCM). Hãy cho phép truy cập vị trí trong trình duyệt!', 'warning');
+          addToast('⚠️ Đang sử dụng vị trí trung tâm TP. Cao Lãnh, Đồng Tháp!', 'info');
         },
         { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
       );

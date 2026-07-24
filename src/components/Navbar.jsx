@@ -78,21 +78,27 @@ export default function Navbar() {
         {/* Brand Logo */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
           <div style={{
-            height: '42px',
-            padding: '2px 8px',
+            width: '46px', height: '46px',
             background: '#ffffff',
-            borderRadius: '10px',
+            borderRadius: '50%',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: `0 0 16px ${activePortalData?.glow || 'rgba(34,197,94,0.4)'}`,
-            border: '1.5px solid rgba(255,255,255,0.3)',
+            boxShadow: `0 0 20px ${activePortalData?.glow || 'rgba(34,197,94,0.4)'}, 0 2px 10px rgba(0,0,0,0.3)`,
+            border: '2px solid rgba(255,255,255,0.6)',
             overflow: 'hidden',
+            flexShrink: 0,
             transition: 'all 0.4s ease'
           }}>
-            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ height: '36px', width: 'auto', objectFit: 'contain' }} />
+            <img src="/logo.jpg" alt="Logo Taxi Tự Do" style={{ width: '85%', height: '85%', objectFit: 'contain' }} />
           </div>
           <div style={{ lineHeight: 1.15 }}>
-            <div style={{ color: '#ffffff', fontWeight: 900, fontSize: '17px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>TAXI TỰ DO</div>
-            <div style={{ color: activePortalData?.color || '#22c55e', fontSize: '10px', fontWeight: 700, letterSpacing: '0.4px' }}>HỆ THỐNG ĐẶT XE & ĐIỀU XE</div>
+            <div style={{
+              background: 'linear-gradient(135deg, #ffffff 0%, #38bdf8 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              fontWeight: 900, fontSize: '18px', letterSpacing: '0.6px', textTransform: 'uppercase',
+              filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.5))'
+            }}>TAXI TỰ DO</div>
+            <div style={{ color: activePortalData?.color || '#22c55e', fontSize: '10px', fontWeight: 700, letterSpacing: '0.5px' }}>HỆ THỐNG ĐẶT XE & ĐIỀU XE</div>
           </div>
         </div>
 

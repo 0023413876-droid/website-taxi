@@ -1,45 +1,80 @@
 export const PRESET_LOCATIONS = [
   {
-    id: 'tsn',
-    name: 'Sân bay Quốc tế Tân Sơn Nhất (TSN)',
-    address: 'Truong Sa, Phường 2, Tân Bình, TP. Hồ Chí Minh',
-    coords: [10.8184, 106.6588],
-    icon: 'plane'
-  },
-  {
-    id: 'benthanh',
-    name: 'Chợ Bến Thành',
-    address: 'Lê Lợi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh',
-    coords: [10.7725, 106.6980],
-    icon: 'shopping-bag'
-  },
-  {
-    id: 'landmark81',
-    name: 'Tòa nhà Landmark 81',
-    address: '720A Điện Biên Phủ, Phường 22, Bình Thạnh, TP. Hồ Chí Minh',
-    coords: [10.7951, 106.7218],
-    icon: 'building'
-  },
-  {
-    id: 'dinhdoclap',
-    name: 'Dinh Độc Lập',
-    address: '135 Nam Kỳ Khởi Nghĩa, Bến Thành, Quận 1, TP. Hồ Chí Minh',
-    coords: [10.7770, 106.6953],
+    id: 'vanmieu_caolanh',
+    name: 'Công viên Văn Miếu Cao Lãnh',
+    address: 'Đường Lý Thường Kiệt, Phường 1, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4552, 105.6325],
     icon: 'landmark'
   },
   {
-    id: 'noibai',
-    name: 'Sân bay Quốc tế Nội Bài (Hà Nội)',
-    address: 'Phú Minh, Sóc Sơn, Hà Nội',
-    coords: [21.2187, 105.8042],
-    icon: 'plane'
+    id: 'nguyensinhsac',
+    name: 'Khu di tích Cụ Phó bảng Nguyễn Sinh Sắc',
+    address: 'Phạm Hữu Lầu, Phường 4, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4485, 105.6268],
+    icon: 'building'
   },
   {
-    id: 'hoankiem',
-    name: 'Hồ Hoàn Kiếm (Hồ Gươm)',
-    address: 'Hàng Trống, Hoàn Kiếm, Hà Nội',
-    coords: [20.0285, 105.8542],
+    id: 'langhoa_sadec',
+    name: 'Làng hoa Sa Đéc',
+    address: 'Đường Hoa Sa Đéc, Tân Quy Đông, TP. Sa Đéc, Đồng Tháp',
+    coords: [10.3060, 105.7485],
     icon: 'map-pin'
+  },
+  {
+    id: 'nhaco_huynhthuyle',
+    name: 'Nhà cổ Huỳnh Thủy Lê',
+    address: '255A Nguyễn Huệ, Phường 2, TP. Sa Đéc, Đồng Tháp',
+    coords: [10.2975, 105.7592],
+    icon: 'building'
+  },
+  {
+    id: 'tramchim',
+    name: 'Vườn Quốc gia Tràm Chim',
+    address: 'Khóm 4, Thị trấn Tràm Chim, Huyện Tam Nông, Đồng Tháp',
+    coords: [10.7412, 105.5180],
+    icon: 'map-pin'
+  },
+  {
+    id: 'xeoquyt',
+    name: 'Khu du lịch Sinh thái Xẻo Quýt',
+    address: 'Mỹ Long, Huyện Cao Lãnh, Đồng Tháp',
+    coords: [10.4285, 105.7350],
+    icon: 'map-pin'
+  },
+  {
+    id: 'gaogiong',
+    name: 'Khu du lịch Sinh thái Gáo Giồng',
+    address: 'Ấp 6, Xã Gáo Giồng, Huyện Cao Lãnh, Đồng Tháp',
+    coords: [10.5480, 105.5900],
+    icon: 'map-pin'
+  },
+  {
+    id: 'dongsenthapmuoi',
+    name: 'Khu du lịch Đồng Sen Tháp Mười',
+    address: 'Xã Mỹ Hòa, Huyện Tháp Mười, Đồng Tháp',
+    coords: [10.5350, 105.8120],
+    icon: 'map-pin'
+  },
+  {
+    id: 'coopmart_caolanh',
+    name: 'Siêu thị Co.opmart Cao Lãnh',
+    address: '30 Tháng 4, Phường 1, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4530, 105.6310],
+    icon: 'shopping-bag'
+  },
+  {
+    id: 'benxe_caolanh',
+    name: 'Bến xe Khách TP. Cao Lãnh',
+    address: '71 Nguyễn Huệ, Phường 2, TP. Cao Lãnh, Đồng Tháp',
+    coords: [10.4578, 105.6385],
+    icon: 'navigation'
+  },
+  {
+    id: 'benxe_sadec',
+    name: 'Bến xe Khách TP. Sa Đéc',
+    address: 'Đường Nguyễn Sinh Sắc, TP. Sa Đéc, Đồng Tháp',
+    coords: [10.2950, 105.7520],
+    icon: 'navigation'
   }
 ];
 
@@ -48,13 +83,13 @@ export const INITIAL_DRIVERS = [
     id: 'drv-101',
     name: 'Nguyễn Văn Hùng',
     phone: '0908 123 456',
-    licensePlate: '51H-892.45',
+    licensePlate: '66A-892.45',
     rating: 4.9,
     tripsCount: 1240,
     status: 'online', // 'online', 'busy', 'offline'
     vehicleType: 'car_4s',
     vehicleModel: 'Toyota Vios 2023 White',
-    coords: [10.8050, 106.6650],
+    coords: [10.4560, 105.6330],
     avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
     walletBalance: 4850000
   },
@@ -62,13 +97,13 @@ export const INITIAL_DRIVERS = [
     id: 'drv-102',
     name: 'Trần Minh Tuấn',
     phone: '0912 888 999',
-    licensePlate: '51K-334.12',
+    licensePlate: '66B-334.12',
     rating: 4.85,
     tripsCount: 980,
     status: 'online',
     vehicleType: 'car_7s',
     vehicleModel: 'Mitsubishi Xpander Black',
-    coords: [10.7820, 106.6910],
+    coords: [10.4480, 105.6260],
     avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=200&q=80',
     walletBalance: 3200000
   },
@@ -76,13 +111,13 @@ export const INITIAL_DRIVERS = [
     id: 'drv-103',
     name: 'Lê Hoàng Nam',
     phone: '0983 555 777',
-    licensePlate: '51A-999.88',
+    licensePlate: '66A-999.88',
     rating: 4.98,
     tripsCount: 2100,
     status: 'online',
     vehicleType: 'car_luxury',
     vehicleModel: 'Mercedes-Benz E300 AMG',
-    coords: [10.7750, 106.7050],
+    coords: [10.3060, 105.7480],
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
     walletBalance: 12500000
   },
@@ -90,13 +125,13 @@ export const INITIAL_DRIVERS = [
     id: 'drv-104',
     name: 'Phạm Thu Thảo',
     phone: '0937 111 222',
-    licensePlate: '50E-128.90',
+    licensePlate: '66E-128.90',
     rating: 4.92,
     tripsCount: 650,
     status: 'online',
     vehicleType: 'car_eco',
     vehicleModel: 'VinFast VF8 Cyan',
-    coords: [10.7900, 106.7150],
+    coords: [10.4510, 105.6380],
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80',
     walletBalance: 2900000
   }
